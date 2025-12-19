@@ -1,0 +1,654 @@
+{
+  "input": {
+    "workflow": {
+      "277": {
+        "inputs": {
+          "filename": "flux1-fill-dev.safetensors"
+        },
+        "class_type": "UNETLoader",
+        "_meta": {
+          "title": "UNETLoader"
+        }
+      },
+      "278": {
+        "inputs": {
+          "seed": 972366425432079,
+          "steps": 20,
+          "cfg": 1,
+          "sampler_name": "euler",
+          "scheduler": "normal",
+          "denoise": 1,
+          "model": [
+            "317",
+            0
+          ],
+          "positive": [
+            "315",
+            0
+          ],
+          "negative": [
+            "315",
+            1
+          ],
+          "latent_image": [
+            "315",
+            2
+          ]
+        },
+        "class_type": "KSampler",
+        "_meta": {
+          "title": "KSampler"
+        }
+      },
+      "281": {
+        "inputs": {
+          "filename": "clip_l.safetensors"
+        },
+        "class_type": "DualCLIPLoader",
+        "_meta": {
+          "title": "DualCLIPLoader"
+        }
+      },
+      "282": {
+        "inputs": {
+          "filename": "ae.sft"
+        },
+        "class_type": "VAELoader",
+        "_meta": {
+          "title": "VAELoader"
+        }
+      },
+      "283": {
+        "inputs": {
+          "conditioning": [
+            "323",
+            0
+          ]
+        },
+        "class_type": "ConditioningZeroOut",
+        "_meta": {
+          "title": "ConditioningZeroOut"
+        }
+      },
+      "284": {
+        "inputs": {
+          "samples": [
+            "278",
+            0
+          ],
+          "vae": [
+            "282",
+            0
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAEDecode"
+        }
+      },
+      "285": {
+        "inputs": {
+          "images": [
+            "284",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "286": {
+        "inputs": {
+          "image": "image (5) (1).png"
+        },
+        "class_type": "LoadImage",
+        "_meta": {
+          "title": "LoadImage"
+        }
+      },
+      "287": {
+        "inputs": {
+          "image": "clipspace/clipspace-mask-1821583.png [input]"
+        },
+        "class_type": "LoadImage",
+        "_meta": {
+          "title": "LoadImage"
+        }
+      },
+      "293": {
+        "inputs": {
+          "text": "right",
+          "image1": [
+            "299",
+            0
+          ],
+          "image2": [
+            "298",
+            0
+          ]
+        },
+        "class_type": "ImageConcanate",
+        "_meta": {
+          "title": "ImageConcanate"
+        }
+      },
+      "294": {
+        "inputs": {
+          "images": [
+            "293",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "298": {
+        "inputs": {
+          "text": "original",
+          "image": [
+            "287",
+            0
+          ],
+          "mask": [
+            "287",
+            1
+          ]
+        },
+        "class_type": "LayerUtility: ImageScaleByAspectRatio V2",
+        "_meta": {
+          "title": "LayerUtility: ImageScaleByAspectRatio V2"
+        }
+      },
+      "299": {
+        "inputs": {
+          "text": "original",
+          "image": [
+            "331",
+            0
+          ]
+        },
+        "class_type": "LayerUtility: ImageScaleByAspectRatio V2",
+        "_meta": {
+          "title": "LayerUtility: ImageScaleByAspectRatio V2"
+        }
+      },
+      "301": {
+        "inputs": {
+          "mask": [
+            "298",
+            1
+          ]
+        },
+        "class_type": "MaskToImage",
+        "_meta": {
+          "title": "MaskToImage"
+        }
+      },
+      "304": {
+        "inputs": {
+          "text": "custom",
+          "size_as": [
+            "299",
+            0
+          ]
+        },
+        "class_type": "LayerUtility: ColorImage V2",
+        "_meta": {
+          "title": "LayerUtility: ColorImage V2"
+        }
+      },
+      "305": {
+        "inputs": {
+          "text": "right",
+          "image1": [
+            "304",
+            0
+          ],
+          "image2": [
+            "301",
+            0
+          ]
+        },
+        "class_type": "ImageConcanate",
+        "_meta": {
+          "title": "ImageConcanate"
+        }
+      },
+      "306": {
+        "inputs": {
+          "images": [
+            "305",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "307": {
+        "inputs": {
+          "text": "red",
+          "image": [
+            "305",
+            0
+          ]
+        },
+        "class_type": "ImageToMask",
+        "_meta": {
+          "title": "ImageToMask"
+        }
+      },
+      "308": {
+        "inputs": {
+          "filename": "flux1-redux-dev.safetensors"
+        },
+        "class_type": "StyleModelLoader",
+        "_meta": {
+          "title": "StyleModelLoader"
+        }
+      },
+      "312": {
+        "inputs": {
+          "filename": "siglip-so400m-patch14-384.safetensors"
+        },
+        "class_type": "CLIPVisionLoader",
+        "_meta": {
+          "title": "CLIPVisionLoader"
+        }
+      },
+      "313": {
+        "inputs": {
+          "value": 30,
+          "conditioning": [
+            "323",
+            0
+          ]
+        },
+        "class_type": "FluxGuidance",
+        "_meta": {
+          "title": "FluxGuidance"
+        }
+      },
+      "315": {
+        "inputs": {
+          "value": true,
+          "positive": [
+            "313",
+            0
+          ],
+          "negative": [
+            "283",
+            0
+          ],
+          "vae": [
+            "282",
+            0
+          ],
+          "pixels": [
+            "293",
+            0
+          ],
+          "mask": [
+            "307",
+            0
+          ]
+        },
+        "class_type": "InpaintModelConditioning",
+        "_meta": {
+          "title": "InpaintModelConditioning"
+        }
+      },
+      "317": {
+        "inputs": {
+          "model": [
+            "349",
+            0
+          ]
+        },
+        "class_type": "DifferentialDiffusion",
+        "_meta": {
+          "title": "DifferentialDiffusion"
+        }
+      },
+      "322": {
+        "inputs": {
+          "text": "A descriptive caption for this image",
+          "joy_pipeline": [
+            "326",
+            0
+          ],
+          "image": [
+            "331",
+            0
+          ]
+        },
+        "class_type": "Joy_caption",
+        "_meta": {
+          "title": "Joy_caption"
+        }
+      },
+      "323": {
+        "inputs": {
+          "conditioning_1": [
+            "324",
+            0
+          ],
+          "conditioning_2": [
+            "325",
+            0
+          ]
+        },
+        "class_type": "ConditioningCombine",
+        "_meta": {
+          "title": "ConditioningCombine"
+        }
+      },
+      "324": {
+        "inputs": {
+          "text": "The girl on the right is wearing the clothes on the left",
+          "clip": [
+            "281",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIPTextEncode"
+        }
+      },
+      "325": {
+        "inputs": {
+          "text": [
+            "322",
+            0
+          ],
+          "clip": [
+            "281",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIPTextEncode"
+        }
+      },
+      "326": {
+        "inputs": {
+          "filename": "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+        },
+        "class_type": "Joy_caption_load",
+        "_meta": {
+          "title": "Joy_caption_load"
+        }
+      },
+      "327": {
+        "inputs": {
+          "filename": ". The image is a photograph of a bright pink knitted sweater displayed against a plain white background. The sweater features a large, central design consisting of the bold text \"STAR GUNCHI\" in white, capital letters. The letters \"G\" and \"U\" are larger than the other letters, giving the text a dynamic and playful appearance. Below the text, there is a large white star, centered and positioned slightly below the text. The sweater is a loose fit, with long sleeves and a rounded collar. The texture of the fabric appears thick and slightly fuzzy, typical of knitted wool, suggesting a cozy and comfortable material. The sweater is likely intended for casual wear and could be suitable for both winter and spring seasons due to its vibrant color and cozy fabric. The overall style is casual and trendy, with a focus on bold, eye-catching design elements.",
+          "text": [
+            "322",
+            0
+          ]
+        },
+        "class_type": "PreviewTextNode",
+        "_meta": {
+          "title": "PreviewTextNode"
+        }
+      },
+      "331": {
+        "inputs": {
+          "value": 2048,
+          "images": [
+            "286",
+            0
+          ]
+        },
+        "class_type": "ConstrainImage|pysssss",
+        "_meta": {
+          "title": "ConstrainImage|pysssss"
+        }
+      },
+      "333": {
+        "inputs": {
+          "value": 1344,
+          "image": [
+            "284",
+            0
+          ],
+          "width": [
+            "298",
+            3
+          ],
+          "height": [
+            "299",
+            4
+          ],
+          "x": [
+            "299",
+            3
+          ]
+        },
+        "class_type": "ImageCrop",
+        "_meta": {
+          "title": "ImageCrop"
+        }
+      },
+      "334": {
+        "inputs": {
+          "images": [
+            "298",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "335": {
+        "inputs": {
+          "images": [
+            "333",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "336": {
+        "inputs": {
+          "images": [
+            "299",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "337": {
+        "inputs": {
+          "filename": "flux1-dev-fp8.safetensors"
+        },
+        "class_type": "UNETLoader",
+        "_meta": {
+          "title": "UNETLoader"
+        }
+      },
+      "338": {
+        "inputs": {
+          "seed": 565677916637144,
+          "steps": 20,
+          "cfg": 1,
+          "sampler_name": "euler",
+          "scheduler": "normal",
+          "denoise": 0.20000000000000004,
+          "model": [
+            "337",
+            0
+          ],
+          "positive": [
+            "339",
+            0
+          ],
+          "negative": [
+            "340",
+            0
+          ],
+          "latent_image": [
+            "341",
+            0
+          ]
+        },
+        "class_type": "KSampler",
+        "_meta": {
+          "title": "KSampler"
+        }
+      },
+      "339": {
+        "inputs": {
+          "text": "",
+          "clip": [
+            "281",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIPTextEncode"
+        }
+      },
+      "340": {
+        "inputs": {
+          "text": "",
+          "clip": [
+            "281",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIPTextEncode"
+        }
+      },
+      "341": {
+        "inputs": {
+          "pixels": [
+            "333",
+            0
+          ],
+          "vae": [
+            "282",
+            0
+          ]
+        },
+        "class_type": "VAEEncode",
+        "_meta": {
+          "title": "VAEEncode"
+        }
+      },
+      "342": {
+        "inputs": {
+          "samples": [
+            "338",
+            0
+          ],
+          "vae": [
+            "282",
+            0
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAEDecode"
+        }
+      },
+      "343": {
+        "inputs": {
+          "images": [
+            "342",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "349": {
+        "inputs": {
+          "filename": "ACE/comfyui_subject_lora16.safetensors",
+          "model": [
+            "277",
+            0
+          ]
+        },
+        "class_type": "LoraLoaderModelOnly",
+        "_meta": {
+          "title": "LoraLoaderModelOnly"
+        }
+      },
+      "351": {
+        "inputs": {
+          "value": 0.85,
+          "conditioning": [
+            "313",
+            0
+          ],
+          "style_model": [
+            "308",
+            0
+          ],
+          "clip_vision_output": [
+            "352",
+            0
+          ]
+        },
+        "class_type": "StyleModelApplyAdvanced",
+        "_meta": {
+          "title": "StyleModelApplyAdvanced"
+        }
+      },
+      "352": {
+        "inputs": {
+          "text": "center",
+          "clip_vision": [
+            "312",
+            0
+          ],
+          "image": [
+            "331",
+            0
+          ]
+        },
+        "class_type": "CLIPVisionEncode",
+        "_meta": {
+          "title": "CLIPVisionEncode"
+        }
+      },
+      "353": {
+        "inputs": {
+          "value": [],
+          "image_a": [
+            "287",
+            0
+          ],
+          "image_b": [
+            "342",
+            0
+          ]
+        },
+        "class_type": "Image Comparer (rgthree)",
+        "_meta": {
+          "title": "Image Comparer (rgthree)"
+        }
+      }
+    }
+  }
+}
